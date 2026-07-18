@@ -80,6 +80,14 @@ export const metadata: Metadata = {
     "PyTorch",
   ],
   category: "portfolio",
+  /**
+   * Google Search Console HTML-tag verification.
+   * Set GOOGLE_SITE_VERIFICATION in Vercel → Settings → Environment Variables
+   * to the content value from Search Console (not the full meta tag).
+   */
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 const personJsonLd = {
