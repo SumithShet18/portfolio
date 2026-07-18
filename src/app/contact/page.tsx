@@ -12,7 +12,8 @@ import {
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Sumith S Shet for AI/ML engineering opportunities.",
+    "Contact Sumith S Shet — AI/ML engineer at RVCE. Open to internships, full-time roles, and collaboration.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

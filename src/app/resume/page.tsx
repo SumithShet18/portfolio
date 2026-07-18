@@ -12,7 +12,8 @@ import {
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "Resume of Sumith S Shet — final-year AI/ML Engineer at RVCE. Download PDF or scan the HTML version.",
+    "Resume of Sumith S Shet — final-year AI/ML engineer at RVCE, Bengaluru. Download PDF or scan the HTML version.",
+  alternates: { canonical: "/resume" },
 };
 
 function SectionTitle({ children }: { children: React.ReactNode }) {

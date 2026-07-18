@@ -6,7 +6,8 @@ import { Eyebrow } from "@/components/ui";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "AI/ML engineer at RVCE — computer vision, multimodal models, NLP, and production ML systems.",
+    "About Sumith S Shet — AI/ML engineer at RVCE, Bengaluru. Computer vision, multimodal models, NLP, and production ML systems.",
+  alternates: { canonical: "/about" },
 };
 
 /** Skills that separate an AIML engineer from a pure software engineer */

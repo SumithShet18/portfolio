@@ -9,43 +9,139 @@ import { StatusBar } from "@/components/status-bar";
 import { site, siteUrl } from "@/lib/site";
 
 const description =
-  "Final-year AI/ML engineer at RVCE, Bengaluru. Multimodal models, computer vision, and production ML systems — EmotiSense, CardioEdge, and more.";
+  "Sumith S Shet — final-year AI/ML engineer at RVCE, Bengaluru. Portfolio of multimodal models, computer vision, and production ML systems (EmotiSense, CardioEdge, and more).";
+
+/** Name-first title wins brand / people search better than role-first */
+const defaultTitle = "Sumith S Shet | AI/ML Engineer Portfolio";
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.name} · ${site.role}`,
-    template: `%s · ${site.name}`,
+    default: defaultTitle,
+    template: `%s | ${site.name}`,
   },
   description,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: siteUrl }],
+  creator: site.name,
+  publisher: site.name,
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: `${site.name} · ${site.role}`,
+    title: defaultTitle,
     description,
     url: siteUrl,
-    siteName: site.name,
+    siteName: `${site.name} Portfolio`,
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${site.name} — ${site.role}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} · ${site.role}`,
+    title: defaultTitle,
     description,
+    images: ["/opengraph-image"],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   keywords: [
+    "Sumith S Shet",
+    "Sumith Shet",
+    "Sumith S. Shet",
+    "SumithSShet",
+    "Sumith S Shet portfolio",
+    "Sumith S Shet AI ML",
+    "Sumith S Shet RVCE",
     "AI/ML engineer",
     "computer vision",
     "multimodal AI",
     "machine learning",
     "portfolio",
     "RVCE",
+    "R.V. College of Engineering",
     "Bengaluru",
     "PyTorch",
-    "Sumith S Shet",
   ],
+  category: "portfolio",
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${siteUrl}/#person`,
+  name: site.name,
+  alternateName: [...site.nameVariants],
+  url: siteUrl,
+  image: `${siteUrl}/portrait.jpg`,
+  jobTitle: site.role,
+  description,
+  email: site.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: site.location,
+    addressCountry: "IN",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: site.educationFull,
+    alternateName: site.education,
+  },
+  sameAs: [site.github, site.linkedin],
+  knowsAbout: [
+    "Machine Learning",
+    "Artificial Intelligence",
+    "Computer Vision",
+    "Multimodal AI",
+    "Deep Learning",
+    "MLOps",
+    "PyTorch",
+  ],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
+  name: `${site.name} Portfolio`,
+  alternateName: [
+    "Sumith S Shet",
+    "Sumith Shet Portfolio",
+    "Sumith S Shet AI/ML Portfolio",
+  ],
+  url: siteUrl,
+  description,
+  inLanguage: "en",
+  publisher: { "@id": `${siteUrl}/#person` },
+  author: { "@id": `${siteUrl}/#person` },
+};
+
+const profilePageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${siteUrl}/#profilepage`,
+  url: siteUrl,
+  name: defaultTitle,
+  description,
+  mainEntity: { "@id": `${siteUrl}/#person` },
+  about: { "@id": `${siteUrl}/#person` },
+  isPartOf: { "@id": `${siteUrl}/#website` },
 };
 
 export default function RootLayout({
@@ -69,27 +165,11 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: site.name,
-              url: siteUrl,
-              jobTitle: site.role,
-              email: site.email,
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Bengaluru",
-                addressCountry: "IN",
-              },
-              sameAs: [site.github, site.linkedin],
-              knowsAbout: [
-                "Machine Learning",
-                "Computer Vision",
-                "Multimodal AI",
-                "Deep Learning",
-                "MLOps",
-              ],
-            }),
+            __html: JSON.stringify([
+              personJsonLd,
+              websiteJsonLd,
+              profilePageJsonLd,
+            ]),
           }}
         />
       </head>

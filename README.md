@@ -2,7 +2,7 @@
 
 Personal portfolio site (Next.js) for **Sumith S Shet**, final-year AI/ML engineer at RVCE, Bengaluru.
 
-**Live:** [sumithsshet.dev](https://sumithsshet.dev) (update after Vercel + domain)
+**Live:** [https://sumithsshet.vercel.app](https://sumithsshet.vercel.app)
 
 ## Stack
 
@@ -31,7 +31,7 @@ npm start
 
 ## Deploy
 
-Import this repo on [Vercel](https://vercel.com) — zero-config Next.js. Set custom domain in project settings, then update `siteUrl` in `src/lib/site.ts` if needed.
+Import this repo on [Vercel](https://vercel.com) — zero-config Next.js. Canonical URL lives in `src/lib/site.ts` (`siteUrl`). After adding a custom domain, update that value and redeploy.
 
 ## Structure
 

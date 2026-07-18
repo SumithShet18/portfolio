@@ -137,7 +137,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return {};
   return {
     title: project.title,
-    description: project.tagline,
+    description: `${project.tagline} — project by Sumith S Shet.`,
+    alternates: { canonical: `/projects/${project.slug}` },
   };
 }
 

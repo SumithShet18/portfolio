@@ -7,7 +7,8 @@ import { UvLoader } from "@/components/uiverse";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Public GitHub projects by Sumith S Shet — CardioEdge, EmotiSense, EIPR-Agent, AcuSound, and more.",
+    "Projects by Sumith S Shet — CardioEdge, EmotiSense, FED-IDS-PQC, AcuSound, Keystroke Dynamics, and more on GitHub.",
+  alternates: { canonical: "/projects" },
 };
 
 export default function ProjectsPage() {
