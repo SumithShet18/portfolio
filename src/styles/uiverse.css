@@ -1,0 +1,568 @@
+/*
+  Uiverse-inspired UI kit for Sumith portfolio
+  Adapted from MIT elements on uiverse.io / galaxy
+  (gharsh11032000, cssbuttons-io, Nawsome, vinodjangid07, Smit-Prajapati, etc.)
+  Recolored to #00ff88 / #00d4ff / void dark system
+*/
+
+/* ═══════════════════════════════════════════
+   1. Arrow pill CTA  (gharsh11032000 loud-chicken)
+   ═══════════════════════════════════════════ */
+.uv-arrow-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 14px 36px;
+  border: 4px solid transparent;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: transparent;
+  border-radius: 100px;
+  color: #00ff88;
+  box-shadow: 0 0 0 2px #00ff88;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+  text-decoration: none;
+}
+
+.uv-arrow-btn svg {
+  position: absolute;
+  width: 20px;
+  fill: #00ff88;
+  z-index: 9;
+  transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.uv-arrow-btn .uv-arr-1 {
+  right: 16px;
+}
+.uv-arrow-btn .uv-arr-2 {
+  left: -25%;
+}
+
+.uv-arrow-btn .uv-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: #00ff88;
+  border-radius: 50%;
+  opacity: 0;
+  transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 0;
+}
+
+.uv-arrow-btn .uv-text {
+  position: relative;
+  z-index: 1;
+  transform: translateX(-10px);
+  transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.uv-arrow-btn:hover {
+  box-shadow: 0 0 0 12px transparent;
+  color: #0a0a0f;
+  border-radius: 12px;
+}
+
+.uv-arrow-btn:hover .uv-arr-1 {
+  right: -25%;
+}
+.uv-arrow-btn:hover .uv-arr-2 {
+  left: 16px;
+}
+.uv-arrow-btn:hover .uv-text {
+  transform: translateX(10px);
+}
+.uv-arrow-btn:hover svg {
+  fill: #0a0a0f;
+}
+.uv-arrow-btn:hover .uv-circle {
+  width: 280px;
+  height: 280px;
+  opacity: 1;
+}
+.uv-arrow-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 0 0 4px #00ff88;
+}
+
+/* ═══════════════════════════════════════════
+   2. Gradient border fill  (cssbuttons-io wonderful-baboon)
+   ═══════════════════════════════════════════ */
+.uv-gradient-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 140px;
+  padding: 3px;
+  border: 0;
+  border-radius: 10px;
+  background-image: linear-gradient(144deg, #00ff88, #00d4ff 50%, #a855f7);
+  box-shadow: rgba(0, 255, 136, 0.22) 0 12px 28px -6px;
+  color: #fff;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.uv-gradient-btn > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 100%;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background-color: #0a0a0f;
+  transition: background 0.3s ease;
+}
+
+.uv-gradient-btn:hover > span {
+  background: transparent;
+  color: #0a0a0f;
+}
+.uv-gradient-btn:hover {
+  filter: brightness(1.05);
+}
+.uv-gradient-btn:active {
+  transform: scale(0.96);
+}
+
+/* ═══════════════════════════════════════════
+   3. Shine / liquid border card
+   ═══════════════════════════════════════════ */
+.uv-shine-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(18, 18, 26, 0.98), rgba(10, 10, 15, 0.99));
+  isolation: isolate;
+}
+
+.uv-shine-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(0, 255, 136, 0.55) 40%,
+    rgba(0, 212, 255, 0.55) 55%,
+    transparent 75%
+  );
+  background-size: 200% 200%;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.45;
+  transition: opacity 0.35s ease;
+  animation: uv-border-flow 4s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.uv-shine-card:hover::before {
+  opacity: 1;
+}
+
+.uv-shine-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.06),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.uv-shine-card:hover::after {
+  left: 140%;
+}
+
+@keyframes uv-border-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   4. Social icon buttons  (vinodjangid07-style hover)
+   ═══════════════════════════════════════════ */
+.uv-social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.uv-social {
+  --uv-bg: #12121a;
+  --uv-fg: #e8e8ed;
+  --uv-accent: #00ff88;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--uv-bg);
+  border: 1px solid rgba(42, 42, 58, 0.95);
+  color: var(--uv-fg);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  text-decoration: none;
+}
+
+.uv-social svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  transition: transform 0.3s ease;
+}
+
+.uv-social .uv-tip {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px) scale(0.85);
+  padding: 0.25em 0.65em;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #0a0a0f;
+  background: var(--uv-accent);
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 5;
+}
+
+.uv-social .uv-tip::before {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--uv-accent);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.uv-social:hover {
+  border-color: var(--uv-accent);
+  color: var(--uv-accent);
+  box-shadow: 0 0 24px -6px var(--uv-accent);
+  transform: translateY(-3px);
+}
+
+.uv-social:hover svg {
+  transform: scale(1.08);
+}
+
+.uv-social:hover .uv-tip {
+  opacity: 1;
+  top: -120%;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.uv-social[data-network="github"] {
+  --uv-accent: #e8e8ed;
+}
+.uv-social[data-network="linkedin"] {
+  --uv-accent: #00d4ff;
+}
+.uv-social[data-network="email"] {
+  --uv-accent: #00ff88;
+}
+.uv-social[data-network="phone"] {
+  --uv-accent: #ff00aa;
+}
+
+/* ═══════════════════════════════════════════
+   5. Bar equalizer loader  (Uiverse.io · aryamitra06)
+   ═══════════════════════════════════════════ */
+.uv-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+}
+
+.uv-loader .uv-bar {
+  display: inline-block;
+  width: 3px;
+  height: 20px;
+  background-color: rgba(0, 255, 136, 0.45);
+  border-radius: 10px;
+  animation: uv-scale-up4 1s linear infinite;
+}
+
+.uv-loader .uv-bar:nth-child(2) {
+  height: 35px;
+  margin: 0 5px;
+  animation-delay: 0.25s;
+}
+
+.uv-loader .uv-bar:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+@keyframes uv-scale-up4 {
+  20% {
+    background-color: #00ff88;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.55);
+    transform: scaleY(1.5);
+  }
+
+  40% {
+    transform: scaleY(1);
+  }
+}
+
+/* Full-page route loader */
+.uv-page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: rgba(10, 10, 15, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.uv-page-loader .uv-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a8f9c;
+}
+
+/* ═══════════════════════════════════════════
+   6. Flip-reveal stack chip tooltip
+   ═══════════════════════════════════════════ */
+.uv-tip-chip {
+  position: relative;
+  display: inline-flex;
+  cursor: default;
+}
+
+.uv-tip-chip .uv-tip-bubble {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px) scale(0.92);
+  min-width: max-content;
+  max-width: 220px;
+  padding: 0.45em 0.75em;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: #e8e8ed;
+  background: #16161f;
+  border: 1px solid rgba(0, 255, 136, 0.25);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.28s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 20;
+}
+
+.uv-tip-chip .uv-tip-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top-color: #16161f;
+}
+
+.uv-tip-chip:hover .uv-tip-bubble,
+.uv-tip-chip:focus-within .uv-tip-bubble {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/* ═══════════════════════════════════════════
+   7. Neon metric counter strip
+   ═══════════════════════════════════════════ */
+.uv-metric-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(90deg, rgba(0, 255, 136, 0.15), rgba(0, 212, 255, 0.12));
+}
+
+.uv-metric-strip > div {
+  background: rgba(10, 10, 15, 0.92);
+  padding: 1rem 1.1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.uv-metric-strip > div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    120px circle at 20% 0%,
+    rgba(0, 255, 136, 0.08),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════
+   8. Dot-grid pattern (background accent)
+   ═══════════════════════════════════════════ */
+.uv-dot-grid {
+  background-image: radial-gradient(rgba(0, 255, 136, 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* ═══════════════════════════════════════════
+   9. Liquid glass panel
+   ═══════════════════════════════════════════ */
+.uv-liquid {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.02) 50%,
+    rgba(0, 255, 136, 0.04) 100%
+  );
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 50px -24px rgba(0, 0, 0, 0.55);
+}
+
+.uv-liquid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 255, 136, 0.5),
+    rgba(0, 212, 255, 0.4),
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════
+   10. Status badge pulse (live chip)
+   ═══════════════════════════════════════════ */
+.uv-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 255, 136, 0.3);
+  background: rgba(0, 255, 136, 0.08);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #00ff88;
+}
+
+.uv-live-badge .uv-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00ff88;
+  box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.55);
+  animation: uv-live 1.8s ease-in-out infinite;
+}
+
+@keyframes uv-live {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(0, 255, 136, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 255, 136, 0);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .uv-arrow-btn,
+  .uv-arrow-btn *,
+  .uv-gradient-btn,
+  .uv-shine-card::before,
+  .uv-shine-card::after,
+  .uv-loader .uv-bar,
+  .uv-live-badge .uv-pulse,
+  .uv-social {
+    animation: none !important;
+    transition: none !important;
+  }
+  .uv-shine-card::before {
+    opacity: 0.6;
+  }
+}

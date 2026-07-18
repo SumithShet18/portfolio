@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local agent / IDE skill copies (not needed for deploy)
+.agents/
+.grok/
