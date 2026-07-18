@@ -24,5 +24,5 @@ export const site = {
   gmailUrl: "https://mail.google.com/mail/?view=cm&fs=1&to=sumithshet45@gmail.com",
   email: "sumithshet45@gmail.com",
   github: "https://github.com/SumithShet18",
-  linkedin: "https://www.linkedin.com/in/sumith-s-shet-238983354/",
+  linkedin: "https://www.linkedin.com/in/sumith-shet-aa0013288/",
 };
